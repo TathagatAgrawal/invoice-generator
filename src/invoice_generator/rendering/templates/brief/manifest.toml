@@ -1,0 +1,75 @@
+id = "brief"
+name = "Brief"
+version = 1
+description = "Compact and quiet. Tight margins, a one-row header and a dense hairline table."
+accent_usage = "text"
+
+[defaults]
+order = 1.7
+accent = "#111111"
+
+[[swatches]]
+name = "Ink"
+hex = "#111111"
+[[swatches]]
+name = "Slate"
+hex = "#334155"
+[[swatches]]
+name = "Navy"
+hex = "#1D2B4F"
+[[swatches]]
+name = "Forest"
+hex = "#234D3A"
+[[swatches]]
+name = "Oxblood"
+hex = "#6B1E1E"
+
+[[font_pairings]]
+id = "inter"
+name = "Inter"
+heading = "Inter"
+body = "Inter"
+figures = "Inter"
+[[font_pairings]]
+id = "plex"
+name = "IBM Plex Sans"
+heading = "IBM Plex Sans"
+body = "IBM Plex Sans"
+figures = "IBM Plex Sans"
+[[font_pairings]]
+id = "source-serif-inter"
+name = "Source Serif + Inter"
+heading = "Source Serif 4"
+body = "Inter"
+figures = "Inter"
+[[font_pairings]]
+id = "source-serif"
+name = "Source Serif 4"
+heading = "Source Serif 4"
+body = "Source Serif 4"
+figures = "Source Serif 4"
+
+[options.show_item_numbers]
+label = "Item numbers"
+default = true
+[options.show_quantity]
+label = "Quantity & rate columns"
+default = true
+[options.show_codes]
+label = "Item codes"
+default = true
+[options.show_tax_column]
+label = "Tax column"
+default = false
+[options.show_amount_in_words]
+label = "Amount in words"
+default = false
+[options.show_payment_qr]
+label = "Payment QR code"
+default = true
+[options.show_signature]
+label = "Signature"
+default = false
+[options.show_page_numbers]
+label = "Page numbers"
+default = true

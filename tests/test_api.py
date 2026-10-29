@@ -18,11 +18,11 @@ def test_health_and_index() -> None:
 
 
 def test_templates_listing() -> None:
-    """All eight templates are listed with their customisation options."""
+    """All nine templates are listed with their customisation options."""
     templates = client.get("/api/templates").json()
     ids = [t["id"] for t in templates]
     assert ids[0] == "meridian"
-    assert set(ids) == {"meridian", "plain", "ledger", "heritage", "atelier", "monolith", "slate", "grid"}
+    assert set(ids) == {"meridian", "plain", "brief", "ledger", "heritage", "atelier", "monolith", "slate", "grid"}
     assert all(t["swatches"] and t["font_pairings"] and t["options"] for t in templates)
 
 

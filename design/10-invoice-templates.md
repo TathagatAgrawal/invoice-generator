@@ -1,6 +1,6 @@
 # 10 — Invoice Templates
 
-Eight launch templates, each with a distinct personality but all built on one shared design system so that quality is consistent and maintenance is cheap. Users choose a template and then customise it within limits defined by that template's manifest. They cannot move blocks around or break the grid; that constraint is what keeps every output looking professional.
+Nine launch templates, each with a distinct personality but all built on one shared design system so that quality is consistent and maintenance is cheap. Users choose a template and then customise it within limits defined by that template's manifest. They cannot move blocks around or break the grid; that constraint is what keeps every output looking professional.
 
 ## 1. Shared design system
 
@@ -56,7 +56,7 @@ Spacing scale (`tokens.typ`): `xs 4pt, sm 8pt, md 12pt, lg 20pt, xl 32pt, xxl 48
 | Signature | After totals, right |
 | Footer text + page numbers | Page footer on every page |
 
-## 2. The eight templates
+## 2. The nine templates
 
 Each template description includes: personality, who it suits, layout sketch, typography, use of colour, table style, totals treatment, and what is customisable.
 
@@ -382,13 +382,45 @@ Total                                ₹2,32,923.86
 - **Table**: the `ledger` line style, with thick accent rules above and below and vertical rules between columns, like an account book.
 - **Defaults**: amount in words on.
 
+---
+
+### 2.9 Brief — compact and quiet
+
+*For people who find most invoices too airy. Everything a client needs on as little paper as possible, with nothing decorative: no bands, fills or ornaments, and the accent (ink by default) used only for the title.*
+
+**Best for**: frequent invoicers, long item lists, accountants and anyone who prefers density to drama.
+
+```
+Acme Studio LLP                                              Tax Invoice
+12, 3rd Cross, Indiranagar, Bengaluru 560038, India        INV-2026-0042
+hello@acme.studio · +91 80 1234 5678 · GSTIN 29ABC…
+────────────────────────────────────────────────────────────────────────
+BILL TO                   ISSUE DATE      DUE DATE      REFERENCE
+Globex Technologies       29 Oct 2026     13 Nov 2026   PO-7781
+────────────────────────────────────────────────────────────────────────
+#  DESCRIPTION                 CODE    QTY     RATE   DISC.     AMOUNT
+1  Brand identity              998391  1 project …              …         ← 3.6 pt row padding
+────────────────────────────────────────────────────────────────────────
+AMOUNT IN WORDS …                         Subtotal …
+                                          ─────────────────────────────
+                                          Total             ₹2,32,923.86
+PAYMENT DETAILS          NOTES                    TERMS & CONDITIONS
+```
+
+- **Page**: 14 mm margins (11 mm compact); body 8.5 pt (7.75 pt compact).
+- **Header**: one row, with the business (logo, name, one-line address, contacts, IDs) on the left and the title and number on the right.
+- **Facts row**: client, issue date, due date and reference side by side under a single rule.
+- **Table**: hairline rows with tight padding; item codes shown by default.
+- **Closing**: payment, notes and terms in three narrow columns.
+- **Swatches** (muted only): Ink, Slate, Navy, Forest, Oxblood. **Fonts**: Inter, IBM Plex Sans, Source Serif + Inter, Source Serif 4.
+
 ## 3. Customisation model
 
 ### 3.1 Knobs available to users
 
 | Knob | Values | Notes |
 | --- | --- | --- |
-| Template | 8 choices | Switching keeps all other compatible settings |
+| Template | 9 choices | Switching keeps all other compatible settings |
 | Accent colour | Template swatches + custom (contrast-checked) | |
 | Font pairing | 2–4 per template | |
 | Logo size | S / M / L | Max height 10 / 14 / 20 mm; width capped at 60 mm; aspect-aware |

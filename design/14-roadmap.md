@@ -21,7 +21,7 @@ M3 (templates) and M4 (API) can run in parallel once M2 is done.
 
 A first, testable slice was built ahead of the milestones below so the core product (enter an invoice, see it live, download a beautiful PDF) can be tried immediately. It covers most of M1 and M2–M3 and a thin version of M5:
 
-- **Done**: the calculation engine with golden and randomised invariant tests; locale formatting and amount in words; the render model and Typst renderer with bundled fonts; eight templates (Plain and Heritage were added to the original six at the product owner's request); the stateless API (`/api/templates`, `/api/preview`, `/api/pdf`, thumbnails); an editor UI with live preview; a CLI (`serve`, `render`); CI for formatting, linting and tests.
+- **Done**: the calculation engine with golden and randomised invariant tests; locale formatting and amount in words; the render model and Typst renderer with bundled fonts; nine templates (Plain, Brief and Heritage were added to the original six at the product owner's request); the stateless API (`/api/templates`, `/api/preview`, `/api/pdf`, thumbnails); an editor UI with live preview; a CLI (`serve`, `render`); CI for formatting, linting and tests.
 - **Deliberate deviations, to be replaced by the planned design**:
   - The editor is plain HTML, CSS and JavaScript served by FastAPI, not the React/TypeScript SPA of [11-gui-frontend.md](11-gui-frontend.md); Node.js was not available and a build step was not needed to test the core. M5 replaces it.
   - The server is stateless: the browser keeps the invoice and business details in local storage. There is no database, accounts, clients/catalog, numbering, issue/lock or payments yet (M4).

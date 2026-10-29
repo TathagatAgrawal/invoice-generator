@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/TathagatAgrawal/invoice-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/TathagatAgrawal/invoice-generator/actions/workflows/ci.yml)
 
-A web app for creating professional, polished invoices. Enter your business details, your client, and whatever you are billing for (goods sold, services rendered, hours worked, expenses or fees), pick one of eight curated templates, and download a pixel-perfect PDF. The live preview is the real PDF layout, rendered by [Typst](https://typst.app) as you type.
+A web app for creating professional, polished invoices. Enter your business details, your client, and whatever you are billing for (goods sold, services rendered, hours worked, expenses or fees), pick one of nine curated templates, and download a pixel-perfect PDF. The live preview is the real PDF layout, rendered by [Typst](https://typst.app) as you type.
 
 ## Quick start
 
@@ -29,12 +29,13 @@ uv run invoice-generator render --data my-invoice.json --out invoice.png        
 - **Taxes done properly**: per-rate breakdown (e.g. CGST + SGST), tax-inclusive pricing, per-rate or per-line tax rounding, and cash rounding of the total. All maths uses exact decimals; see [`design/06-calculation-engine.md`](design/06-calculation-engine.md).
 - **Your business on every invoice**: logo, name, address, contacts, tax/registration IDs, payment details, UPI or payment-link QR code, notes, terms, footer and an optional signature block.
 - **Locale-aware formatting**: currency, number and date formats for the chosen locale (e.g. `₹1,41,170.00` for India, `1.234,50 €` for Germany), plus amount in words.
-- **Eight templates**, each customisable within safe limits (accent colour from curated swatches or a contrast-checked custom colour, font pairing, logo size, density, A4/US Letter, date style, optional elements, DRAFT/PAID/VOID stamps):
+- **Nine templates**, each customisable within safe limits (accent colour from curated swatches or a contrast-checked custom colour, font pairing, logo size, density, A4/US Letter, date style, optional elements, DRAFT/PAID/VOID stamps):
 
 | Template | Character |
 | --- | --- |
 | Meridian | Swiss minimal; the default |
 | Plain | No colour, one type size, one column |
+| Brief | Compact and quiet: tight margins, one-row header, dense hairline table |
 | Ledger | Classic formal letterhead with a fully ruled table |
 | Heritage | Old-school bill-head: cream stock, ruled frame, ledger columns |
 | Atelier | Editorial boutique with a display serif and headline amount |

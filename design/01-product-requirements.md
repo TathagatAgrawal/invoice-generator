@@ -67,7 +67,7 @@ Freelancers, consultants and small businesses need to send invoices that look pr
 
 ### 4.6 Styling
 
-- FR-ST-1: A fixed catalog of templates (eight at launch, see [10-invoice-templates.md](10-invoice-templates.md)). Users cannot upload their own templates.
+- FR-ST-1: A fixed catalog of templates (nine at launch, see [10-invoice-templates.md](10-invoice-templates.md)). Users cannot upload their own templates.
 - FR-ST-2: Per template, users can change: accent colour (curated swatches per template plus a custom colour that passes contrast checks), font pairing (2–3 curated options per template), logo size (S/M/L), density (comfortable/compact), paper size (A4/US Letter), and toggles for optional elements (item numbers, item codes column, tax column, quantity/unit columns for service-only invoices, amount in words, QR code, signature, page numbers).
 - FR-ST-3: The style is stored per document; a profile stores a default style; users can save named style presets.
 - FR-ST-4: The live preview MUST be produced by the same renderer as the final PDF.
