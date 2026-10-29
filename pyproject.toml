@@ -1,7 +1,7 @@
 [project]
 name = "invoice-generator"
 version = "0.1.0"
-description = "Add your description here"
+description = "Web app for creating professional invoices and rendering them to polished PDFs with curated Typst templates"
 readme = "README.md"
 authors = [
     { name = "Tathagat Agrawal", email = "tathagat.2909@gmail.com" }
