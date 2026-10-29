@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local render checks and scratch output
+.render-check/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,69 @@
+id = "slate"
+name = "Slate"
+version = 1
+description = "Corporate sidebar. Sender, registration and payment details in a tinted column."
+accent_usage = "text"
+
+[defaults]
+order = 5
+accent = "#334155"
+
+[[swatches]]
+name = "Slate"
+hex = "#334155"
+[[swatches]]
+name = "Steel Blue"
+hex = "#2F5D8A"
+[[swatches]]
+name = "Pine"
+hex = "#1F5E4B"
+[[swatches]]
+name = "Burgundy"
+hex = "#7B2D3B"
+[[swatches]]
+name = "Petrol"
+hex = "#155E75"
+
+[[font_pairings]]
+id = "plex"
+name = "IBM Plex Sans"
+heading = "IBM Plex Sans"
+body = "IBM Plex Sans"
+figures = "IBM Plex Sans"
+[[font_pairings]]
+id = "plex-mono-figures"
+name = "Plex Sans + Plex Mono figures"
+heading = "IBM Plex Sans"
+body = "IBM Plex Sans"
+figures = "IBM Plex Mono"
+[[font_pairings]]
+id = "inter"
+name = "Inter"
+heading = "Inter"
+body = "Inter"
+figures = "Inter"
+
+[options.show_item_numbers]
+label = "Item numbers"
+default = true
+[options.show_quantity]
+label = "Quantity & rate columns"
+default = true
+[options.show_codes]
+label = "Item codes"
+default = true
+[options.show_tax_column]
+label = "Tax column"
+default = true
+[options.show_amount_in_words]
+label = "Amount in words"
+default = false
+[options.show_payment_qr]
+label = "Payment QR code"
+default = true
+[options.show_signature]
+label = "Signature"
+default = false
+[options.show_page_numbers]
+label = "Page numbers"
+default = true

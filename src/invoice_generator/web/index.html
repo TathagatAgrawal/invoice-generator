@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Generator</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Invoice Generator</div>
+    <div class="status" id="status" aria-live="polite">Saved in this browser</div>
+    <div class="actions">
+      <button class="btn ghost" id="btn-new" type="button" title="Start a new invoice, keeping your business details and style">New invoice</button>
+      <button class="btn ghost" id="btn-sample" type="button">Load sample</button>
+      <button class="btn primary" id="btn-pdf" type="button">Download PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor" aria-label="Invoice editor">
+      <nav class="tabs" role="tablist">
+        <button role="tab" type="button" data-tab="details" aria-selected="true">Details</button>
+        <button role="tab" type="button" data-tab="items" aria-selected="false">Items &amp; totals</button>
+        <button role="tab" type="button" data-tab="style" aria-selected="false">Style</button>
+      </nav>
+
+      <!-- ============================================================ DETAILS -->
+      <div class="tab-panel" id="tab-details" role="tabpanel">
+        <section class="card">
+          <h2>Document</h2>
+          <div class="grid cols-2">
+            <label>Title<input data-path="title" placeholder="Invoice"></label>
+            <label>Invoice number<input data-path="number" placeholder="INV-2026-0001"></label>
+            <label>Issue date<input type="date" data-path="issue_date"></label>
+            <label>Due date<input type="date" data-path="due_date"></label>
+          </div>
+          <div class="chips terms" aria-label="Payment terms">
+            <span class="hint">Due in</span>
+            <button type="button" class="chip" data-action="terms" data-days="0">On receipt</button>
+            <button type="button" class="chip" data-action="terms" data-days="7">7 days</button>
+            <button type="button" class="chip" data-action="terms" data-days="15">15 days</button>
+            <button type="button" class="chip" data-action="terms" data-days="30">30 days</button>
+            <button type="button" class="chip" data-action="terms" data-days="45">45 days</button>
+          </div>
+          <div class="grid cols-3">
+            <label>Reference / PO<input data-path="reference" placeholder="Optional"></label>
+            <label>Currency
+              <input data-path="currency" list="currencies" maxlength="3" class="upper">
+              <datalist id="currencies">
+                <option value="INR"><option value="USD"><option value="EUR"><option value="GBP"><option value="AUD"><option value="CAD"><option value="SGD"><option value="AED"><option value="JPY"><option value="CHF">
+              </datalist>
+            </label>
+            <label>Number format
+              <select data-path="locale">
+                <option value="en_IN">English (India)</option>
+                <option value="en_US">English (US)</option>
+                <option value="en_GB">English (UK)</option>
+                <option value="en_AU">English (Australia)</option>
+                <option value="en_CA">English (Canada)</option>
+                <option value="en_SG">English (Singapore)</option>
+                <option value="de_DE">German</option>
+                <option value="fr_FR">French</option>
+                <option value="es_ES">Spanish</option>
+                <option value="nl_NL">Dutch</option>
+                <option value="ja_JP">Japanese</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Your business <span class="hint">kept when you start a new invoice</span></h2>
+          <div class="logo-row">
+            <div class="logo-drop" id="logo-drop">
+              <img id="logo-img" alt="" hidden>
+              <span id="logo-placeholder">Add logo</span>
+              <input type="file" id="logo-input" accept="image/png,image/jpeg,image/webp" aria-label="Upload logo">
+            </div>
+            <div class="logo-help">
+              <p>PNG, JPEG or WebP, up to 2 MB. Transparent PNGs look best.</p>
+              <button type="button" class="link" id="logo-remove" hidden>Remove logo</button>
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <label>Business name<input data-path="seller.name" placeholder="Acme Studio LLP"></label>
+            <label>Trading name / contact<input data-path="seller.secondary_name" placeholder="Optional"></label>
+          </div>
+          <label>Address<textarea data-path="seller.address" rows="3" placeholder="Street&#10;City, postal code&#10;Country"></textarea></label>
+          <div class="grid cols-3">
+            <label>Email<input type="email" data-path="seller.email"></label>
+            <label>Phone<input data-path="seller.phone"></label>
+            <label>Website<input data-path="seller.website"></label>
+          </div>
+          <div class="kv" data-list="seller.tax_ids" data-label-placeholder="GSTIN / VAT / EIN" data-add="Add tax / registration ID"></div>
+        </section>
+
+        <section class="card">
+          <h2>Bill to</h2>
+          <div class="grid cols-2">
+            <label>Client name<input data-path="buyer.name" placeholder="Client company"></label>
+            <label>Attention<input data-path="buyer.secondary_name" placeholder="Attn: contact person"></label>
+          </div>
+          <label>Address<textarea data-path="buyer.address" rows="3"></textarea></label>
+          <div class="grid cols-2">
+            <label>Email<input type="email" data-path="buyer.email"></label>
+            <label>Phone<input data-path="buyer.phone"></label>
+          </div>
+          <div class="kv" data-list="buyer.tax_ids" data-label-placeholder="GSTIN / VAT" data-add="Add client tax ID"></div>
+        </section>
+
+        <section class="card">
+          <h2>Payment</h2>
+          <div class="kv" data-list="payment_details" data-label-placeholder="Bank / IBAN / IFSC" data-add="Add payment detail"></div>
+          <div class="grid cols-3">
+            <label>UPI ID <span class="hint">QR for INR</span><input data-path="upi_id" placeholder="name@bank"></label>
+            <label>Payment link <span class="hint">QR otherwise</span><input data-path="payment_link" placeholder="https://"></label>
+            <label>Amount already paid<input data-path="amount_paid" inputmode="decimal"></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Notes &amp; footer</h2>
+          <label>Notes<textarea data-path="notes" rows="2" placeholder="Thank you for your business."></textarea></label>
+          <label>Terms &amp; conditions<textarea data-path="terms" rows="2"></textarea></label>
+          <label>Footer<input data-path="footer" placeholder="Company registration, registered office…"></label>
+          <div class="grid cols-2">
+            <label>Signatory name<input data-path="signatory_name"></label>
+            <label>Signatory title<input data-path="signatory_title"></label>
+          </div>
+          <p class="hint">Turn on “Signature” in the Style tab to print the signature block.</p>
+        </section>
+      </div>
+
+      <!-- ============================================================ ITEMS -->
+      <div class="tab-panel" id="tab-items" role="tabpanel" hidden>
+        <section class="card">
+          <h2>Tax rates</h2>
+          <div id="taxes"></div>
+          <div class="chips">
+            <button type="button" class="chip" data-action="add-tax">+ Custom tax</button>
+            <button type="button" class="chip" data-action="tax-preset" data-preset="gst18">GST 18% (CGST + SGST)</button>
+            <button type="button" class="chip" data-action="tax-preset" data-preset="igst18">IGST 18%</button>
+            <button type="button" class="chip" data-action="tax-preset" data-preset="vat20">VAT 20%</button>
+            <button type="button" class="chip" data-action="tax-preset" data-preset="sales">Sales tax 8.25%</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Line items</h2>
+          <div id="items"></div>
+          <div class="chips">
+            <button type="button" class="btn small" data-action="add-item">+ Add item</button>
+            <button type="button" class="btn small ghost" data-action="add-section">+ Add section</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Adjustments</h2>
+          <div class="grid cols-3">
+            <label>Invoice discount
+              <span class="pair">
+                <select data-path="discount_type"><option value="none">None</option><option value="percent">%</option><option value="amount">Amount</option></select>
+                <input data-path="discount_value" inputmode="decimal">
+              </span>
+            </label>
+            <label>Round total to
+              <select data-path="cash_rounding">
+                <option value="">No rounding</option><option value="0.05">0.05</option><option value="0.1">0.10</option><option value="0.5">0.50</option><option value="1">1</option><option value="10">10</option>
+              </select>
+            </label>
+            <label>Tax rounding
+              <select data-path="tax_rounding"><option value="per_rate_total">Per tax rate</option><option value="per_line">Per line</option></select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" data-path="prices_include_tax"> Prices include tax</label>
+        </section>
+
+        <section class="card totals-card">
+          <h2>Totals</h2>
+          <dl id="totals"></dl>
+        </section>
+      </div>
+
+      <!-- ============================================================ STYLE -->
+      <div class="tab-panel" id="tab-style" role="tabpanel" hidden>
+        <section class="card">
+          <h2>Template</h2>
+          <div class="templates" id="templates"></div>
+        </section>
+        <section class="card">
+          <h2>Accent colour</h2>
+          <div class="swatches" id="swatches"></div>
+        </section>
+        <section class="card">
+          <h2>Typography</h2>
+          <div class="fonts" id="fonts"></div>
+        </section>
+        <section class="card">
+          <h2>Layout</h2>
+          <div class="grid cols-2">
+            <div class="field"><span class="field-label">Logo size</span><div class="seg" data-seg="style.logo_size" data-options="s:Small,m:Medium,l:Large"></div></div>
+            <div class="field"><span class="field-label">Density</span><div class="seg" data-seg="style.density" data-options="comfortable:Comfortable,compact:Compact"></div></div>
+            <div class="field"><span class="field-label">Paper</span><div class="seg" data-seg="style.paper" data-options="a4:A4,us-letter:US Letter"></div></div>
+            <div class="field"><span class="field-label">Currency</span><div class="seg" data-seg="style.currency_display" data-options="symbol:Symbol,code:Code"></div></div>
+            <label>Date style
+              <select data-path="style.date_style"><option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option><option value="iso">ISO (2026-10-29)</option></select>
+            </label>
+            <label>Stamp
+              <select data-path="stamp"><option value="">None</option><option value="DRAFT">DRAFT</option><option value="PAID">PAID</option><option value="VOID">VOID</option></select>
+            </label>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Show</h2>
+          <div class="options" id="options"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="preview" aria-label="Live preview">
+      <div class="preview-bar">
+        <span id="page-info"></span>
+        <span class="preview-state" id="preview-state"></span>
+        <span class="zoom">
+          <button type="button" class="icon" data-action="zoom" data-step="-1" aria-label="Zoom out">−</button>
+          <span id="zoom-label">Fit</span>
+          <button type="button" class="icon" data-action="zoom" data-step="1" aria-label="Zoom in">+</button>
+        </span>
+      </div>
+      <ul class="warnings" id="warnings"></ul>
+      <div class="pages" id="pages"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

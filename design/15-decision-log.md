@@ -114,6 +114,18 @@ Each record: context, decision, alternatives, consequences. New decisions are ap
 
 ---
 
+## ADR-010 — Ship a stateless MVP slice with a plain-JS editor first
+
+**Status**: Accepted (2026-10-29)
+
+**Context**: The product owner wanted something testable immediately. The riskiest, most valuable parts are the calculation engine and the templates; persistence and accounts are well understood.
+
+**Decision**: Build the domain, rendering and template layers to their final design, but expose them through a stateless API and a dependency-free HTML/JS editor that stores state in the browser.
+
+**Consequences**: Usable within one session and validates the rendering approach early. The UI and the persistence layer are throwaway or partial and get replaced in M4/M5; the domain, rendering and template code carries forward unchanged.
+
+---
+
 ## Pending decisions
 
 | ID | Question | Resolve in |

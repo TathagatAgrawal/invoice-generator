@@ -1,6 +1,6 @@
 # Invoice Generator — Technical Specification
 
-This directory holds the complete design for the Invoice Generator web app. Nothing here is implemented yet. The documents are written so that an engineer (or an agent) can implement the system milestone by milestone without needing to make major design decisions on the fly.
+This directory holds the complete design for the Invoice Generator web app. A first MVP slice is implemented (see the *MVP slice* section of [14-roadmap.md](14-roadmap.md)); the rest is still to be built. The documents are written so that an engineer (or an agent) can implement the system milestone by milestone without needing to make major design decisions on the fly.
 
 ## What we are building
 
@@ -17,7 +17,7 @@ A web app where a user sets up their business identity once (name, logo, address
 | File storage | S3-compatible object storage (MinIO locally, S3/R2 in production) | [04-infrastructure-deployment.md](04-infrastructure-deployment.md) |
 | Live preview | Server-side Typst render to SVG, so the preview is the exact PDF layout | [09-pdf-rendering.md](09-pdf-rendering.md) |
 | Money | `Decimal` everywhere, all maths in Python, templates never compute | [06-calculation-engine.md](06-calculation-engine.md) |
-| Templates | 6 launch designs: Meridian, Ledger, Atelier, Monolith, Slate, Grid | [10-invoice-templates.md](10-invoice-templates.md) |
+| Templates | 8 launch designs: Meridian, Plain, Ledger, Heritage, Atelier, Monolith, Slate, Grid | [10-invoice-templates.md](10-invoice-templates.md) |
 | Deployment | Single container (API + static SPA) + Postgres + object storage | [04-infrastructure-deployment.md](04-infrastructure-deployment.md) |
 
 ## Document index
@@ -33,7 +33,7 @@ A web app where a user sets up their business identity once (name, logo, address
 | 07 | [API specification](07-api-specification.md) | REST endpoints, payloads, errors, pagination |
 | 08 | [Backend LLD](08-backend-lld.md) | Package layout, modules, classes, services, transactions |
 | 09 | [PDF rendering](09-pdf-rendering.md) | Typst pipeline, render model contract, fonts, caching, preview |
-| 10 | [Invoice templates](10-invoice-templates.md) | The six designs in detail, shared design system, customisation knobs |
+| 10 | [Invoice templates](10-invoice-templates.md) | The eight designs in detail, shared design system, customisation knobs |
 | 11 | [GUI / frontend](11-gui-frontend.md) | Screens, wireframes, editor UX, state management, frontend architecture |
 | 12 | [Security & privacy](12-security-privacy.md) | Auth, authorisation, threat model, data handling |
 | 13 | [Testing & quality](13-testing-quality.md) | Test pyramid, visual regression for templates, CI gates |

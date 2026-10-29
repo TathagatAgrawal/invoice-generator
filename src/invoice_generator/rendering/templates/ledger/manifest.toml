@@ -1,0 +1,69 @@
+id = "ledger"
+name = "Ledger"
+version = 1
+description = "Classic formal letterhead. Centred masthead, double rules and a fully ruled table."
+accent_usage = "text"
+
+[defaults]
+order = 2
+accent = "#1D2B4F"
+
+[[swatches]]
+name = "Oxford Navy"
+hex = "#1D2B4F"
+[[swatches]]
+name = "Bordeaux"
+hex = "#6E1F2B"
+[[swatches]]
+name = "Forest"
+hex = "#234D3A"
+[[swatches]]
+name = "Ink"
+hex = "#1A1A1A"
+[[swatches]]
+name = "Bronze"
+hex = "#7A5A2B"
+
+[[font_pairings]]
+id = "garamond"
+name = "EB Garamond"
+heading = "EB Garamond"
+body = "EB Garamond"
+figures = "EB Garamond"
+[[font_pairings]]
+id = "source-serif"
+name = "Source Serif 4"
+heading = "Source Serif 4"
+body = "Source Serif 4"
+figures = "Source Serif 4"
+[[font_pairings]]
+id = "garamond-inter"
+name = "EB Garamond + Inter"
+heading = "EB Garamond"
+body = "Inter"
+figures = "Inter"
+
+[options.show_item_numbers]
+label = "Item numbers"
+default = true
+[options.show_quantity]
+label = "Quantity & rate columns"
+default = true
+[options.show_codes]
+label = "Item codes"
+default = true
+[options.show_tax_column]
+label = "Tax column"
+default = false
+[options.show_amount_in_words]
+label = "Amount in words"
+default = true
+[options.show_payment_qr]
+label = "Payment QR code"
+default = true
+[options.show_signature]
+label = "Signature"
+default = true
+[options.show_page_numbers]
+label = "Page numbers"
+default = true

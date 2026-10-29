@@ -1,0 +1,72 @@
+id = "meridian"
+name = "Meridian"
+version = 1
+description = "Swiss minimal. Clean, confident, lots of white space."
+accent_usage = "text"
+
+[defaults]
+order = 1
+accent = "#1F4FD8"
+
+[[swatches]]
+name = "Cobalt"
+hex = "#1F4FD8"
+[[swatches]]
+name = "Graphite"
+hex = "#2B2B2B"
+[[swatches]]
+name = "Emerald"
+hex = "#0F7B5F"
+[[swatches]]
+name = "Vermilion"
+hex = "#C8402A"
+[[swatches]]
+name = "Indigo"
+hex = "#3B3F9F"
+[[swatches]]
+name = "Plum"
+hex = "#6B2E5F"
+
+[[font_pairings]]
+id = "inter"
+name = "Inter"
+heading = "Inter"
+body = "Inter"
+figures = "Inter"
+[[font_pairings]]
+id = "manrope"
+name = "Manrope + Inter"
+heading = "Manrope"
+body = "Inter"
+figures = "Inter"
+[[font_pairings]]
+id = "plex"
+name = "IBM Plex Sans"
+heading = "IBM Plex Sans"
+body = "IBM Plex Sans"
+figures = "IBM Plex Sans"
+
+[options.show_item_numbers]
+label = "Item numbers"
+default = true
+[options.show_quantity]
+label = "Quantity & rate columns"
+default = true
+[options.show_codes]
+label = "Item codes"
+default = false
+[options.show_tax_column]
+label = "Tax column"
+default = false
+[options.show_amount_in_words]
+label = "Amount in words"
+default = false
+[options.show_payment_qr]
+label = "Payment QR code"
+default = true
+[options.show_signature]
+label = "Signature"
+default = false
+[options.show_page_numbers]
+label = "Page numbers"
+default = true

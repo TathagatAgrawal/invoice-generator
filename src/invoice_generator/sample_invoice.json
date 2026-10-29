@@ -1,0 +1,169 @@
+{
+  "title": "Tax Invoice",
+  "number": "INV-2026-0042",
+  "issue_date": "2026-10-29",
+  "due_date": "2026-11-13",
+  "reference": "PO-7781",
+  "currency": "INR",
+  "locale": "en_IN",
+  "seller": {
+    "name": "Acme Studio LLP",
+    "secondary_name": "",
+    "address": "12, 3rd Cross, Indiranagar\nBengaluru 560038\nKarnataka, India",
+    "email": "hello@acme.studio",
+    "phone": "+91 80 1234 5678",
+    "website": "acme.studio",
+    "tax_ids": [
+      {
+        "label": "GSTIN",
+        "value": "29ABCDE1234F1Z5"
+      }
+    ]
+  },
+  "buyer": {
+    "name": "Globex Technologies Pvt Ltd",
+    "secondary_name": "Attn: Priya Rao",
+    "address": "44 MG Road, Camp\nPune 411001\nMaharashtra, India",
+    "email": "accounts@globex.example",
+    "phone": "",
+    "website": "",
+    "tax_ids": [
+      {
+        "label": "GSTIN",
+        "value": "27AAACG1234K1Z9"
+      }
+    ]
+  },
+  "taxes": [
+    {
+      "id": "cgst9",
+      "label": "CGST",
+      "rate": "9"
+    },
+    {
+      "id": "sgst9",
+      "label": "SGST",
+      "rate": "9"
+    },
+    {
+      "id": "cgst6",
+      "label": "CGST",
+      "rate": "6"
+    },
+    {
+      "id": "sgst6",
+      "label": "SGST",
+      "rate": "6"
+    }
+  ],
+  "items": [
+    {
+      "id": "s1",
+      "kind": "section",
+      "name": "Design",
+      "show_subtotal": true
+    },
+    {
+      "id": "i1",
+      "kind": "item",
+      "name": "Brand identity",
+      "description": "Logo, colour palette and type system\nTwo rounds of revisions",
+      "code": "998391",
+      "quantity": "1",
+      "unit": "project",
+      "unit_price": "120000",
+      "tax_ids": [
+        "cgst9",
+        "sgst9"
+      ]
+    },
+    {
+      "id": "i2",
+      "kind": "item",
+      "name": "Website design",
+      "description": "Home, about, services and contact pages",
+      "code": "998391",
+      "quantity": "36",
+      "unit": "hr",
+      "unit_price": "2500",
+      "discount_type": "percent",
+      "discount_value": "10",
+      "tax_ids": [
+        "cgst9",
+        "sgst9"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "section",
+      "name": "Production",
+      "show_subtotal": true
+    },
+    {
+      "id": "i3",
+      "kind": "item",
+      "name": "Business cards (premium, 400 gsm)",
+      "description": "",
+      "code": "4911",
+      "quantity": "500",
+      "unit": "pcs",
+      "unit_price": "12.50",
+      "tax_ids": [
+        "cgst6",
+        "sgst6"
+      ]
+    },
+    {
+      "id": "i4",
+      "kind": "item",
+      "name": "Courier & handling",
+      "description": "",
+      "code": "996812",
+      "quantity": "1",
+      "unit": "",
+      "unit_price": "850",
+      "tax_ids": [
+        "cgst9",
+        "sgst9"
+      ]
+    }
+  ],
+  "prices_include_tax": false,
+  "discount_type": "percent",
+  "discount_value": "5",
+  "cash_rounding": "",
+  "amount_paid": "0",
+  "notes": "Thank you for your business. It was a pleasure working with you.",
+  "terms": "Payment due within 15 days of the invoice date.\nLate payments attract interest at 1.5% per month.",
+  "payment_details": [
+    {
+      "label": "Bank",
+      "value": "HDFC Bank, Indiranagar"
+    },
+    {
+      "label": "Account",
+      "value": "50200012345678"
+    },
+    {
+      "label": "IFSC",
+      "value": "HDFC0001234"
+    },
+    {
+      "label": "UPI",
+      "value": "acmestudio@hdfcbank"
+    }
+  ],
+  "upi_id": "acmestudio@hdfcbank",
+  "payment_link": "",
+  "signatory_name": "Rohan Sharma",
+  "signatory_title": "Designated Partner",
+  "footer": "Acme Studio LLP · LLPIN AAB-1234 · Registered office: Bengaluru",
+  "stamp": "",
+  "style": {
+    "template_id": "meridian",
+    "options": {
+      "show_codes": true,
+      "show_amount_in_words": true
+    }
+  }
+}

@@ -1,55 +1,76 @@
 # Invoice Generator
 
-A web app for creating professional, polished invoices. Set up your business details once, keep a list of clients and reusable products and services, and produce invoices for anything you bill for: goods sold, services rendered, hours worked, expenses or fees. Every invoice is rendered to a pixel-perfect PDF using one of a curated set of premium templates, which you can customise within safe limits (accent colour, fonts, logo size, density, paper size and optional elements).
+[![CI](https://github.com/TathagatAgrawal/invoice-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/TathagatAgrawal/invoice-generator/actions/workflows/ci.yml)
 
-## Status
+A web app for creating professional, polished invoices. Enter your business details, your client, and whatever you are billing for (goods sold, services rendered, hours worked, expenses or fees), pick one of eight curated templates, and download a pixel-perfect PDF. The live preview is the real PDF layout, rendered by [Typst](https://typst.app) as you type.
 
-**Design phase.** The complete technical specification lives in [`design/`](design/README.md). Implementation has not started yet; it will follow the milestones in [`design/14-roadmap.md`](design/14-roadmap.md).
+## Quick start
 
-## Highlights
-
-- **Any kind of line item**: products, services, expenses and fees, with quantities, units, item codes (SKU/HSN/SAC), line and document discounts, multiple tax rates per line, tax-inclusive pricing and optional sections with subtotals.
-- **Your business identity on every invoice**: company name, logo, address, contact details, tax IDs, bank/payment details, signature, notes, terms and footer text.
-- **Six curated templates**: Meridian (Swiss minimal), Ledger (classic formal), Atelier (editorial boutique), Monolith (bold modern), Slate (corporate sidebar) and Grid (technical). See [`design/10-invoice-templates.md`](design/10-invoice-templates.md).
-- **Live preview** that shows exactly the PDF that will be produced, because both come from the same renderer.
-- **Correct by construction**: exact decimal arithmetic, gap-free sequential numbering, and issued invoices that are locked and stored as archival PDF/A files.
-
-## Planned tech stack
-
-| Layer | Technology |
-| --- | --- |
-| Backend | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic |
-| PDF rendering | [Typst](https://typst.app) via the `typst` Python package, with bundled open-source fonts |
-| Frontend | React + TypeScript (Vite), TanStack Query/Router, react-hook-form + zod, Tailwind CSS + shadcn/ui |
-| Data | PostgreSQL 16, S3-compatible object storage |
-| Tooling | uv, ruff, mypy, pytest, Hypothesis, Playwright, GitHub Actions |
-
-The reasoning behind each choice is in [`design/03-tech-stack.md`](design/03-tech-stack.md) and [`design/15-decision-log.md`](design/15-decision-log.md).
-
-## Design documents
-
-| Document | Contents |
-| --- | --- |
-| [Overview](design/README.md) | Summary of key decisions and index |
-| [Product requirements](design/01-product-requirements.md) | Personas, use cases, features, scope |
-| [System architecture](design/02-system-architecture-hld.md) | Components and key flows |
-| [Infrastructure & deployment](design/04-infrastructure-deployment.md) | Environments, containers, CI/CD |
-| [Data model](design/05-domain-and-data-model.md) | Entities, schema, invoice lifecycle |
-| [Calculation engine](design/06-calculation-engine.md) | Totals, discounts, taxes and rounding |
-| [API specification](design/07-api-specification.md) | REST endpoints and conventions |
-| [Backend LLD](design/08-backend-lld.md) | Package layout and services |
-| [PDF rendering](design/09-pdf-rendering.md) | Typst pipeline and template contract |
-| [GUI / frontend](design/11-gui-frontend.md) | Screens, wireframes, frontend architecture |
-| [Security & privacy](design/12-security-privacy.md) | Auth, tenancy, upload and rendering safety |
-| [Testing & quality](design/13-testing-quality.md) | Test strategy and CI gates |
-
-## Development
-
-Requirements: [uv](https://docs.astral.sh/uv/) and Python 3.12. Later milestones will also need Node.js 22+, PostgreSQL 16 and the bundled Typst toolchain.
+Requirements: [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 for you).
 
 ```sh
 uv sync
 uv run invoice-generator
 ```
 
-At this stage the entry point is only a placeholder; the full CLI (`serve`, `dev`, `migrate`, `templates preview`, …) is described in [`design/08-backend-lld.md`](design/08-backend-lld.md).
+Then open http://127.0.0.1:8000. The editor opens with a sample invoice; use **New invoice** to start your own (your business details, taxes and style are kept), and **Download PDF** to export.
+
+Render without the UI:
+
+```sh
+uv run invoice-generator render --template heritage --out invoice.pdf              # bundled sample
+uv run invoice-generator render --data my-invoice.json --out invoice.png           # one PNG per page
+```
+
+## What works today (MVP)
+
+- **Any kind of line item**: products, services, hours, fees, with quantity, unit, item code (SKU/HSN/SAC), per-line discounts (percent or amount) and any number of tax rates per line.
+- **Sections** with optional subtotals, reorderable items, and a document-level discount.
+- **Taxes done properly**: per-rate breakdown (e.g. CGST + SGST), tax-inclusive pricing, per-rate or per-line tax rounding, and cash rounding of the total. All maths uses exact decimals; see [`design/06-calculation-engine.md`](design/06-calculation-engine.md).
+- **Your business on every invoice**: logo, name, address, contacts, tax/registration IDs, payment details, UPI or payment-link QR code, notes, terms, footer and an optional signature block.
+- **Locale-aware formatting**: currency, number and date formats for the chosen locale (e.g. `₹1,41,170.00` for India, `1.234,50 €` for Germany), plus amount in words.
+- **Eight templates**, each customisable within safe limits (accent colour from curated swatches or a contrast-checked custom colour, font pairing, logo size, density, A4/US Letter, date style, optional elements, DRAFT/PAID/VOID stamps):
+
+| Template | Character |
+| --- | --- |
+| Meridian | Swiss minimal; the default |
+| Plain | No colour, one type size, one column |
+| Ledger | Classic formal letterhead with a fully ruled table |
+| Heritage | Old-school bill-head: cream stock, ruled frame, ledger columns |
+| Atelier | Editorial boutique with a display serif and headline amount |
+| Monolith | Bold modern with a full-bleed colour band |
+| Slate | Corporate, with a tinted side panel for sender details |
+| Grid | Technical, with monospaced figures |
+
+- **Archival PDFs**: downloads are PDF/A-2b with embedded, bundled fonts, so output is identical on every machine.
+
+The MVP is deliberately stateless on the server: the invoice you are editing and your business details are saved in your browser's local storage. Accounts, a database, client and catalog management, invoice numbering and issuing (locking) are the next milestones; see [Roadmap](#roadmap).
+
+## Project layout
+
+```
+src/invoice_generator/
+├── domain/            # pure business logic: money helpers, calculation engine, input models
+├── rendering/         # render-model builder, formatting, template registry, Typst renderer
+│   ├── templates/     # one folder per template (template.typ + manifest.toml) and a shared lib/
+│   └── fonts/         # bundled OFL fonts (fetched with scripts/fetch_fonts.py)
+├── web/               # the editor UI (HTML/CSS/JS, served by FastAPI)
+├── app.py             # FastAPI app: /api/templates, /api/preview, /api/pdf
+└── cli.py             # `invoice-generator serve | render`
+design/                # the full technical specification
+tests/                 # calculation, rendering-matrix and API tests
+```
+
+## Development
+
+```sh
+uv run invoice-generator serve --reload   # auto-reload on code changes
+uv run pytest                             # tests (calculation invariants, every template × edge case, API)
+uv run ruff format . && uv run ruff check .
+```
+
+CI runs formatting, linting and the test suite on every push and pull request.
+
+## Roadmap
+
+The full design is in [`design/`](design/README.md), starting with the [overview](design/README.md) and the [roadmap](design/14-roadmap.md). Next up: persistence (PostgreSQL), accounts, clients and catalog, gap-free numbering with issue/lock, payments, and the React frontend described in [`design/11-gui-frontend.md`](design/11-gui-frontend.md).

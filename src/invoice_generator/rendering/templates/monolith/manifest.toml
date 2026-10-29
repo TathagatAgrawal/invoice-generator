@@ -1,0 +1,75 @@
+id = "monolith"
+name = "Monolith"
+version = 1
+description = "Bold modern. A full-bleed colour band with the amount due front and centre."
+accent_usage = "band"
+
+[defaults]
+order = 4
+accent = "#111827"
+
+[[swatches]]
+name = "Midnight"
+hex = "#111827"
+[[swatches]]
+name = "Electric"
+hex = "#2449E8"
+[[swatches]]
+name = "Deep Teal"
+hex = "#0B5563"
+[[swatches]]
+name = "Crimson"
+hex = "#A4161A"
+[[swatches]]
+name = "Aubergine"
+hex = "#3D1E4F"
+[[swatches]]
+name = "Forest"
+hex = "#14532D"
+
+[[font_pairings]]
+id = "grotesk-inter"
+name = "Space Grotesk + Inter"
+heading = "Space Grotesk"
+body = "Inter"
+figures = "Inter"
+[[font_pairings]]
+id = "manrope"
+name = "Manrope"
+heading = "Manrope"
+body = "Manrope"
+figures = "Manrope"
+[[font_pairings]]
+id = "inter"
+name = "Inter"
+heading = "Inter"
+body = "Inter"
+figures = "Inter"
+
+[options.show_item_numbers]
+label = "Item numbers"
+default = true
+[options.show_quantity]
+label = "Quantity & rate columns"
+default = true
+[options.show_codes]
+label = "Item codes"
+default = false
+[options.show_tax_column]
+label = "Tax column"
+default = false
+[options.show_amount_in_words]
+label = "Amount in words"
+default = false
+[options.show_payment_qr]
+label = "Payment QR code"
+default = true
+[options.show_signature]
+label = "Signature"
+default = false
+[options.show_page_numbers]
+label = "Page numbers"
+default = true
+[options.show_logo_chip]
+label = "White backing behind logo"
+default = true

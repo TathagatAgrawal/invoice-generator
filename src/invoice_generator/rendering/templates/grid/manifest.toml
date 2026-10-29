@@ -1,0 +1,69 @@
+id = "grid"
+name = "Grid"
+version = 1
+description = "Technical. A ruled header grid, monospaced figures and zero-padded line numbers."
+accent_usage = "text"
+
+[defaults]
+order = 6
+accent = "#C2410C"
+
+[[swatches]]
+name = "Signal Orange"
+hex = "#C2410C"
+[[swatches]]
+name = "Terminal Green"
+hex = "#1E7A46"
+[[swatches]]
+name = "Blueprint"
+hex = "#1E4FBF"
+[[swatches]]
+name = "Magenta"
+hex = "#A21C70"
+[[swatches]]
+name = "Mono"
+hex = "#111111"
+
+[[font_pairings]]
+id = "plex-jetbrains"
+name = "IBM Plex Sans + JetBrains Mono"
+heading = "IBM Plex Sans"
+body = "IBM Plex Sans"
+figures = "JetBrains Mono"
+[[font_pairings]]
+id = "plex-mono"
+name = "IBM Plex Sans + Plex Mono"
+heading = "IBM Plex Sans"
+body = "IBM Plex Sans"
+figures = "IBM Plex Mono"
+[[font_pairings]]
+id = "inter-jetbrains"
+name = "Inter + JetBrains Mono"
+heading = "Inter"
+body = "Inter"
+figures = "JetBrains Mono"
+
+[options.show_item_numbers]
+label = "Item numbers"
+default = true
+[options.show_quantity]
+label = "Quantity & rate columns"
+default = true
+[options.show_codes]
+label = "Item codes"
+default = false
+[options.show_tax_column]
+label = "Tax column"
+default = false
+[options.show_amount_in_words]
+label = "Amount in words"
+default = false
+[options.show_payment_qr]
+label = "Payment QR code"
+default = true
+[options.show_signature]
+label = "Signature"
+default = false
+[options.show_page_numbers]
+label = "Page numbers"
+default = true

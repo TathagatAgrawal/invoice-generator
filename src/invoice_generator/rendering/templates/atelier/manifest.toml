@@ -1,0 +1,72 @@
+id = "atelier"
+name = "Atelier"
+version = 1
+description = "Editorial boutique. Display serif, an accent edge and a headline amount."
+accent_usage = "text"
+
+[defaults]
+order = 3
+accent = "#B5543A"
+
+[[swatches]]
+name = "Terracotta"
+hex = "#B5543A"
+[[swatches]]
+name = "Walnut"
+hex = "#7A4E2D"
+[[swatches]]
+name = "Sage"
+hex = "#5E7457"
+[[swatches]]
+name = "Rosewood"
+hex = "#A0505F"
+[[swatches]]
+name = "Ochre"
+hex = "#8C6914"
+[[swatches]]
+name = "Charcoal"
+hex = "#333333"
+
+[[font_pairings]]
+id = "fraunces-inter"
+name = "Fraunces + Inter"
+heading = "Fraunces"
+body = "Inter"
+figures = "Inter"
+[[font_pairings]]
+id = "fraunces-manrope"
+name = "Fraunces + Manrope"
+heading = "Fraunces"
+body = "Manrope"
+figures = "Manrope"
+[[font_pairings]]
+id = "source-serif-inter"
+name = "Source Serif + Inter"
+heading = "Source Serif 4"
+body = "Inter"
+figures = "Inter"
+
+[options.show_item_numbers]
+label = "Item numbers"
+default = false
+[options.show_quantity]
+label = "Quantity & rate columns"
+default = true
+[options.show_codes]
+label = "Item codes"
+default = false
+[options.show_tax_column]
+label = "Tax column"
+default = false
+[options.show_amount_in_words]
+label = "Amount in words"
+default = false
+[options.show_payment_qr]
+label = "Payment QR code"
+default = true
+[options.show_signature]
+label = "Signature"
+default = false
+[options.show_page_numbers]
+label = "Page numbers"
+default = true

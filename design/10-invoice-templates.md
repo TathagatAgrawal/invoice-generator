@@ -1,6 +1,6 @@
 # 10 — Invoice Templates
 
-Six launch templates, each with a distinct personality but all built on one shared design system so that quality is consistent and maintenance is cheap. Users choose a template and then customise it within limits defined by that template's manifest. They cannot move blocks around or break the grid; that constraint is what keeps every output looking professional.
+Eight launch templates, each with a distinct personality but all built on one shared design system so that quality is consistent and maintenance is cheap. Users choose a template and then customise it within limits defined by that template's manifest. They cannot move blocks around or break the grid; that constraint is what keeps every output looking professional.
 
 ## 1. Shared design system
 
@@ -56,7 +56,7 @@ Spacing scale (`tokens.typ`): `xs 4pt, sm 8pt, md 12pt, lg 20pt, xl 32pt, xxl 48
 | Signature | After totals, right |
 | Footer text + page numbers | Page footer on every page |
 
-## 2. The six templates
+## 2. The eight templates
 
 Each template description includes: personality, who it suits, layout sketch, typography, use of colour, table style, totals treatment, and what is customisable.
 
@@ -241,6 +241,8 @@ Each template description includes: personality, who it suits, layout sketch, ty
 
 **Best for**: B2B services, IT firms, companies with many registration numbers and bank details.
 
+> **As implemented:** the tinted panel bleeds to the top and left page edges but spans only the header area (sender and registration details beside the title, client and date cards); the items table then runs the full page width. A full-height sidebar left too little width for dense tables (code, discount and tax columns), so payment details moved to the closing section like the other templates.
+
 ```
 ┌────────────────┬───────────────────────────────────────────┐
 │ [LOGO]         │ INVOICE                    INV-2026-0042  │
@@ -316,13 +318,77 @@ Each template description includes: personality, who it suits, layout sketch, ty
 - **Font pairings**: `plex-jetbrains`, `plex-mono`, `inter-jetbrains`.
 - **Swatches**: Signal Orange `#C2410C`, Terminal Green `#1E7A46`, Blueprint `#1E4FBF`, Magenta `#A21C70`, Mono `#111111`.
 
+---
+
+### 2.7 Plain — monochrome, one size, one column
+
+*No colour at all, a single type size and a single column. Hierarchy comes only from weight, grey and white space. Quiet, exact and, for many clients, the most premium-feeling option.*
+
+**Best for**: consultants, lawyers, designers and anyone who wants the invoice to disappear behind the numbers.
+
+```
+Acme Studio LLP                                   ← bold, same size as everything else
+12, 3rd Cross, Indiranagar …                      ← grey
+
+Tax Invoice                         INV-2026-0042
+Issue date                            29 Oct 2026
+Due date                              13 Nov 2026
+
+Bill to
+Globex Technologies Pvt Ltd
+…
+─────────────────────────────────────────────────
+Design
+Brand identity                       ₹1,20,000.00
+1 project × ₹1,20,000.00 · 998391                 ← grey detail line
+…
+─────────────────────────────────────────────────
+Subtotal                             ₹2,08,100.00
+…
+Total                                ₹2,32,923.86
+```
+
+- **Typography**: one family and one size throughout (9.5 pt, or 8.75 pt compact), including the title, totals and footer. Pairings: Inter, Source Serif 4, IBM Plex Sans, EB Garamond, JetBrains Mono.
+- **Colour**: none. Ink and one grey; the accent picker is hidden (`allow_custom_accent = false` in the manifest).
+- **Items**: not a multi-column table; each item is a row with the name on the left and the amount on the right, with quantity × rate, code, discount and tax on a grey line beneath.
+
+---
+
+### 2.8 Heritage — old-school bill-head
+
+*A classic commercial bill-head from the letterpress era (old-school, not typewriter): cream stock inside a double-ruled frame, a widely letterspaced masthead, italic labels and a ledger whose money columns are ruled.*
+
+**Best for**: traditional businesses, family firms, craft and heritage brands, and anyone who wants gravitas.
+
+```
+╔══════════════════════════════════════════════════════╗
+║                 A C M E   S T U D I O                ║  ← letterspaced caps
+║      12, 3rd Cross, Indiranagar, Bengaluru (italic)  ║
+║ ════════════════════════════════════════════════════ ║  ← thick-thin rule
+║                     Tax Invoice                      ║  ← large italic, accent
+║                  N O .  INV-2026-0042                ║
+║                 ───────── ◆◆◆ ─────────              ║  ← ornament
+║ Sold to                         Issue date  29 Oct   ║  ← italic labels
+║ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┬────┬─────┬──────┬────────── ║
+║ # Description        │Code│ Qty │ Rate │   Amount   ║  ← ledger: vertical rules only
+║ ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┴────┴─────┴──────┴────────── ║
+║ Amount in words …                 Total  ₹2,32,923 ║  ← double-ruled total
+║                     E. & O. E.                       ║
+╚══════════════════════════════════════════════════════╝
+```
+
+- **Typography**: EB Garamond throughout (or Fraunces headings with EB Garamond, or Source Serif 4); italic for labels, section titles and the document title.
+- **Colour**: cream page (`#FBF7EE`), sepia ink, and the accent for the frame, rules, ornament and title. Swatches: Oxblood, Bottle Green, Navy, Sepia, Ink.
+- **Table**: the `ledger` line style, with thick accent rules above and below and vertical rules between columns, like an account book.
+- **Defaults**: amount in words on.
+
 ## 3. Customisation model
 
 ### 3.1 Knobs available to users
 
 | Knob | Values | Notes |
 | --- | --- | --- |
-| Template | 6 choices | Switching keeps all other compatible settings |
+| Template | 8 choices | Switching keeps all other compatible settings |
 | Accent colour | Template swatches + custom (contrast-checked) | |
 | Font pairing | 2–4 per template | |
 | Logo size | S / M / L | Max height 10 / 14 / 20 mm; width capped at 60 mm; aspect-aware |
